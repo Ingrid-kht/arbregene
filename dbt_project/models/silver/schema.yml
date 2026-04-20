@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: silver_persons
+    description: "Personnes nettoyées, standardisées et enrichies d'un score de complétude"
+    columns:
+      - name: id
+        description: "Identifiant unique"
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        description: "Nom complet (prénom + nom)"
+        tests:
+          - not_null
+      - name: last_name
+        description: "Nom de famille en majuscules"
+        tests:
+          - not_null
+      - name: data_completeness
+        description: "Score de complétude entre 0 et 1"
+
+  - name: silver_relationships
+    description: "Relations familiales validées avec intégrité référentielle"
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: person_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_persons')
+                field: id
+      - name: relative_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_persons')
+                field: id
+      - name: relationship_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["child_of", "married_to"]

@@ -1,0 +1,8 @@
+genealogy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/genealogy.duckdb"
+      schema: main
+      threads: 4

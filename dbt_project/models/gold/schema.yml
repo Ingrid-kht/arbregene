@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: gold_persons
+    description: "Personnes enrichies avec compteurs de parenté (parents, enfants, frères/sœurs)"
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+
+  - name: gold_ancestor_paths
+    description: "Chemins d'ascendance récursifs — chaque ligne représente un lien ancêtre/descendant"
+    columns:
+      - name: person_id
+        tests:
+          - not_null
+      - name: ancestor_id
+        tests:
+          - not_null
+      - name: generation
+        description: "Distance générationnelle (1 = parent, 2 = grand-parent, etc.)"
+
+  - name: gold_family_stats
+    description: "Statistiques agrégées par région et pays d'origine"

@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  etl:
+    build: .
+    command: python -m etl.pipeline
+    volumes:
+      - ./data:/app/data
+
+  dbt:
+    build: .
+    command: sh -c "cd dbt_project && dbt run --profiles-dir . && dbt test --profiles-dir ."
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      etl:
+        condition: service_completed_successfully
+
+  api:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      dbt:
+        condition: service_completed_successfully
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      dbt:
+        condition: service_completed_successfully

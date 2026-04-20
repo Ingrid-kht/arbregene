@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: "Données brutes chargées par le pipeline ETL Python"
+    tables:
+      - name: persons
+        description: "Personnes brutes extraites des fichiers JSON"
+      - name: relationships
+        description: "Relations familiales brutes extraites des fichiers JSON"

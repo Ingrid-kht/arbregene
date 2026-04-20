@@ -1,0 +1,18 @@
+[
+  {"id": "R001", "person_id": "P001", "relative_id": "P002", "relationship_type": "child_of", "notes": null},
+  {"id": "R002", "person_id": "P001", "relative_id": "P003", "relationship_type": "child_of", "notes": null},
+  {"id": "R003", "person_id": "P002", "relative_id": "P004", "relationship_type": "child_of", "notes": null},
+  {"id": "R004", "person_id": "P002", "relative_id": "P005", "relationship_type": "child_of", "notes": null},
+  {"id": "R005", "person_id": "P006", "relative_id": "P004", "relationship_type": "child_of", "notes": null},
+  {"id": "R006", "person_id": "P006", "relative_id": "P005", "relationship_type": "child_of", "notes": null},
+  {"id": "R007", "person_id": "P007", "relative_id": "P004", "relationship_type": "child_of", "notes": null},
+  {"id": "R008", "person_id": "P007", "relative_id": "P005", "relationship_type": "child_of", "notes": null},
+  {"id": "R009", "person_id": "P004", "relative_id": "P008", "relationship_type": "child_of", "notes": null},
+  {"id": "R010", "person_id": "P004", "relative_id": "P009", "relationship_type": "child_of", "notes": null},
+  {"id": "R011", "person_id": "P005", "relative_id": "P010", "relationship_type": "child_of", "notes": null},
+  {"id": "R012", "person_id": "P005", "relative_id": "P011", "relationship_type": "child_of", "notes": null},
+  {"id": "R013", "person_id": "P002", "relative_id": "P003", "relationship_type": "married_to", "notes": null},
+  {"id": "R014", "person_id": "P004", "relative_id": "P005", "relationship_type": "married_to", "notes": null},
+  {"id": "R015", "person_id": "P008", "relative_id": "P009", "relationship_type": "married_to", "notes": null},
+  {"id": "R016", "person_id": "P010", "relative_id": "P011", "relationship_type": "married_to", "notes": null}
+]
